@@ -55,7 +55,6 @@ struct AddCardView: View {
 
 
 #Preview {
-    NavigationStack {
-        AddCardView(deckID: UUID())
-    }
+    AddCardView(deckID: UUID())
+        .environmentObject(DeckStore())
 }

@@ -9,27 +9,26 @@ import SwiftUI
 
 struct DeckListView: View {
     
-    
     @EnvironmentObject var store: DeckStore
     
-    // Apply text font size to deck
     @AppStorage("fontSize") private var fontSize: Double = 18
+    
+    @State private var showingAddDeck = false
     
     var body: some View {
         
-        List{
-            Section("Decks"){
-                ForEach(store.decks) {
-                    deck in
+        List {
+            Section("Decks") {
+                ForEach(store.decks) { deck in
                     
-                    NavigationLink{
-                        // This is a new view
-                        StudyView(deck: deck)
+                    NavigationLink {
+                        DeckDetailView(deckID: deck.id)
                         
                     } label: {
-                        VStack{
+                        VStack {
                             Text(deck.name)
                                 .font(.system(size: fontSize))
+                            
                             Text("\(deck.cards.count) cards")
                         }
                     }
@@ -40,13 +39,24 @@ struct DeckListView: View {
         .navigationTitle("My Decks")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink{
-                    // Another View
+                NavigationLink {
                     SettingsView()
-                } label:{
+                } label: {
                     Image(systemName: "gear")
                 }
             }
+            
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showingAddDeck = true
+                } label: {
+                    Image(systemName: "plus")
+                }
+            }
+        }
+        .sheet(isPresented: $showingAddDeck) {
+            AddDeckView()
+                .environmentObject(store)
         }
     }
 }

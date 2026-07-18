@@ -16,29 +16,59 @@ struct DeckDetailView: View {
     
     var body: some View {
         let deck = store.deck(for: deckID)
-        List{
+        
+        List {
             if let deck {
-                Section("Cards"){
+                Section("Cards") {
                     if deck.cards.isEmpty {
                         Text("No cards in this deck")
                     } else {
                         ForEach(deck.cards) { card in
-                            VStack{
+                            VStack(alignment: .leading) {
                                 Text(card.front)
+                                    .font(.headline)
+                                
                                 Text(card.back)
+                                    .foregroundStyle(.secondary)
                             }
-                        }.onDelete { offsets in
-                                store.deleteCard(in: deckID, at: offsets)
+                        }
+                        .onDelete { offsets in
+                            store.deleteCard(in: deckID, at: offsets)
                         }
                     }
                 }
             }
+        }
+        .navigationTitle(deck?.name ?? "Deck")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showingAddCard = true
+                } label: {
+                    Image(systemName: "plus")
+                }
+            }
+            
+            if let deck, !deck.cards.isEmpty {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        StudyView(deck: deck)
+                    } label: {
+                        Image(systemName: "play.fill")
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showingAddCard) {
+            AddCardView(deckID: deckID)
+                .environmentObject(store)
         }
     }
 }
 
 #Preview {
     NavigationStack {
-        DeckDetailView(deckID: UUID()).environmentObject(DeckStore())
+        DeckDetailView(deckID: UUID())
+            .environmentObject(DeckStore())
     }
 }

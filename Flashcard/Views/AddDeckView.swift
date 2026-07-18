@@ -18,30 +18,37 @@ struct AddDeckView: View {
             Form {
                 TextField("Name", text: $name)
             }
-        }.navigationBarTitle("New Deck")
-            .toolbar{
-                ToolbarItem(placement: .topBarLeading){
+            .navigationTitle("New Deck")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
                     Button("Cancel") {
                         dismiss()
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing){
+                
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("Add") {
-                        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+                        let trimmed = name.trimmingCharacters(
+                            in: .whitespacesAndNewlines
+                        )
                         
                         guard !trimmed.isEmpty else { return }
                         
                         store.addDeck(name: trimmed)
                         dismiss()
-                    }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                    .disabled(
+                        name.trimmingCharacters(
+                            in: .whitespacesAndNewlines
+                        ).isEmpty
+                    )
                 }
             }
+        }
     }
 }
 
 #Preview {
-    NavigationStack {
-        AddDeckView().environmentObject(DeckStore())
-    }
-    
+    AddDeckView()
+        .environmentObject(DeckStore())
 }
