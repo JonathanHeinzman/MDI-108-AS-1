@@ -39,18 +39,17 @@ struct DeckListView: View {
         .navigationTitle("My Decks")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink {
-                    SettingsView()
-                } label: {
-                    Image(systemName: "gear")
-                }
-            }
-            
-            ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     showingAddDeck = true
                 } label: {
                     Image(systemName: "plus")
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink {
+                    SettingsView()
+                } label: {
+                    Image(systemName: "gear")
                 }
             }
         }
